@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>My Profile | DriveEase</title>
+    <meta name="description" content="Manage your DriveEase customer account, view bookings, and update your profile.">
+    <link rel="stylesheet" href="style.css?v=20261202v1">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('driveease_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+            } catch(e) {}
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- ── Header ── -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">D</span> DriveEase
+            </a>
+
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="vehicles.html">Vehicles</a>
+                <a href="booking.html">Booking</a>
+                <a class="active" href="profile.html">Profile</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+
+            <a class="btn btn-outline btn-small" href="login.html">
+                Sign out
+            </a>
+
+        </div>
+    </header>
+
+    <!-- ── Hero / greeting ── -->
+    <section class="dashboard-hero">
+        <div class="container">
+            <p class="eyebrow">MY PROFILE</p>
+            <div class="hero-meta">
+                <div class="avatar" id="avatarInitial">R</div>
+                <div class="hero-meta-text">
+                    <strong id="heroName">Hello, Rudra Bundela!</strong>
+                    <span id="heroEmail">rdrbundela@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Main dashboard ── -->
+    <main>
+        <div class="container">
+
+            <!-- Stats row -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-label">Total Bookings</div>
+                    <div class="stat-value" id="statTotal">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Rentals</div>
+                    <div class="stat-value" id="statActive">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Amount Spent</div>
+                    <div class="stat-value" id="statSpent">&#8377;0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Member Since</div>
+                    <div class="stat-value" id="memberSince">Oct 2026</div>
+                </div>
+            </div>
+
+            <!-- Grid: bookings + sidebar -->
+            <div class="dashboard-grid">
+
+                <!-- Left: booking history -->
+                <div>
+
+                    <!-- Welcome banner (new registration) -->
+                    <div class="welcome-banner" id="welcomeBanner">
+                        <span class="icon">⏳</span>
+                        <span>Booking request submitted! Awaiting administrator approval before vehicle dispatch.</span>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="dash-card-head">
+                            <h2>My Bookings</h2>
+                            <a class="btn btn-primary btn-small" href="booking.html">+ New Booking</a>
+                        </div>
+                        <div class="dash-card-body">
+                            <div class="booking-list" id="bookingList">
+                                <div class="empty-state">
+                                    <div class="empty-icon">&#128663;</div>
+                                    <strong>No bookings yet</strong>
+                                    <p>You haven't made any bookings. <a href="booking.html">Book a vehicle</a> to get started!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: profile + quick actions -->
+                <div style="display:flex;flex-direction:column;gap:20px;">
+
+                    <!-- Profile -->
+                    <div class="dash-card">
+                        <div class="dash-card-head">
+                            <h2>Profile</h2>
+                        </div>
+                        <div class="dash-card-body">
+
+                            <div class="profile-field">
+                                <label>Full name</label>
+                                <span id="profileName">Rudra Bundela</span>
+                            </div>
+                            <div class="profile-field">
+                                <label>Email</label>
+                                <span id="profileEmail">rdrbundela@gmail.com</span>
+                            </div>
+                            <div class="profile-field">
+                                <label>Phone</label>
+                                <span id="profilePhone">9876542345</span>
+                            </div>
+                            <div class="profile-field">
+                                <label>Address</label>
+                                <span id="profileAddress">Civil Lines, Mathura, Uttar Pradesh</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Quick actions -->
+                    <div class="dash-card">
+                        <div class="dash-card-head">
+                            <h2>Quick Actions</h2>
+                        </div>
+                        <div class="dash-card-body" style="padding-bottom:18px;">
+                            <div class="quick-actions">
+                                <a class="action-btn" href="booking.html">
+                                    <span class="icon">&#128203;</span>New Booking
+                                </a>
+                                <a class="action-btn" href="vehicles.html">
+                                    <span class="icon">&#128663;</span>Browse Vehicles
+                                </a>
+                                <a class="action-btn" href="contact.html">
+                                    <span class="icon">&#128172;</span>Support
+                                </a>
+                                <a class="action-btn" href="login.html">
+                                    <span class="icon">&#128274;</span>Sign Out
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer class="footer">
+        <div class="container footer-bottom">
+            &copy; 2026 DriveEase &nbsp;&bull;&nbsp; Customer Profile
+        </div>
+    </footer>
+
+    <!-- Booking Detail Modal -->
+    <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalTitle">Booking Details</h3>
+                    <p id="modalSubtitle">—</p>
+                </div>
+                <button class="modal-close" id="modalClose" aria-label="Close">&#x2715;</button>
+            </div>
+
+            <!-- vehicle image -->
+            <div id="modalImgWrap">
+                <img id="modalImg" class="modal-vehicle-img" src="" alt="" onerror="this.style.display='none'">
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-row">
+                    <span class="label">Vehicle</span>
+                    <span class="value" id="modalVehicle">—</span>
+                </div>
+                <div class="modal-row">
+                    <span class="label">Rental Date</span>
+                    <span class="value" id="modalDate">—</span>
+                </div>
+                <div class="modal-row">
+                    <span class="label">Duration</span>
+                    <span class="value" id="modalDuration">—</span>
+                </div>
+                <div class="modal-row">
+                    <span class="label">Drive Mode</span>
+                    <span class="value" id="modalMode">—</span>
+                </div>
+                <div class="modal-row">
+                    <span class="label">Driver</span>
+                    <span class="value" id="modalDriver">—</span>
+                </div>
+                <div class="modal-row" id="modalPickupRow">
+                    <span class="label">Pickup Location</span>
+                    <span class="value" id="modalPickup">—</span>
+                </div>
+                <div class="modal-row" id="modalCustomerRow">
+                    <span class="label">Booked By</span>
+                    <span class="value" id="modalCustomer">—</span>
+                </div>
+                <div class="modal-row">
+                    <span class="label">Status</span>
+                    <span class="value" id="modalStatus">—</span>
+                </div>
+                <div class="modal-row">
+                    <span class="label">Total Cost</span>
+                    <span class="value total" id="modalTotal">—</span>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="modalCloseBtn">Close</button>
+                <button class="btn btn-danger" id="modalCancelBtn" style="display:none;background:#dc2626;color:#fff;">Cancel Booking</button>
+                <a class="btn btn-primary" href="booking.html">New Booking</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js?v=20261202v1"></script>
+    <script>
+        (() => {
+            try {
+            const DE = window.DriveEase || {};
+            const formatMoney = DE.formatMoney || (n => '₹' + Number(n || 0).toLocaleString('en-IN'));
+            const formatDate = DE.formatDate || (d => d || '—');
+            const DRIVER_RATE = DE.DRIVER_RATE || 800;
+
+            const safeUserStore = DE.UserStore || {
+                getAll() {
+                    try {
+                        const s = JSON.parse(localStorage.getItem('driveease_users') || '{}');
+                        if (s && typeof s === 'object' && !Array.isArray(s)) return s;
+                    } catch(e) {}
+                    return {};
+                },
+                getByEmail(em) {
+                    if (!em) return null;
+                    const clean = String(em).toLowerCase().trim();
+                    const all = this.getAll();
+                    return all[clean] || null;
+                },
+                saveUser(u) {
+                    const all = this.getAll();
+                    const em = String(u.email || '').toLowerCase().trim();
+                    all[em] = u;
+                    try { localStorage.setItem('driveease_users', JSON.stringify(all)); } catch(e) {}
+                    return u;
+                },
+                getCurrentUser() {
+                    const em = localStorage.getItem('driveease_current_user');
+                    return em ? this.getByEmail(em) : null;
+                },
+                setCurrentUser(em) {
+                    if (em) localStorage.setItem('driveease_current_user', String(em).toLowerCase().trim());
+                    else localStorage.removeItem('driveease_current_user');
+                },
+                logout() {
+                    localStorage.removeItem('driveease_current_user');
+                }
+            };
+
+            const UserStore = safeUserStore;
+
+            const safeBookingStore = DE.BookingStore || {
+                getAll() {
+                    try {
+                        const s = JSON.parse(localStorage.getItem('driveease_bookings') || '[]');
+                        if (Array.isArray(s)) return s.filter(item => item && typeof item === 'object');
+                    } catch(e) {}
+                    return [];
+                },
+                getForUser(em) {
+                    const all = this.getAll();
+                    const clean = String(em || '').toLowerCase().trim();
+                    return all.filter(b => b && String(b.email || '').toLowerCase().trim() === clean);
+                },
+                getById(id) {
+                    return this.getAll().find(b => b && String(b.id) === String(id)) || null;
+                },
+                cancel(id) {
+                    const all = this.getAll();
+                    const target = all.find(b => b && String(b.id) === String(id));
+                    if (target) {
+                        target.status = 'cancelled';
+                        try { localStorage.setItem('driveease_bookings', JSON.stringify(all)); } catch(e) {}
+                    }
+                }
+            };
+
+            const BookingStore = safeBookingStore;
+
+            /* ── Sign Out Actions ── */
+            function handleSignOut(e) {
+                e.preventDefault();
+                if (UserStore) UserStore.logout();
+                window.location.href = 'login.html';
+            }
+
+            document.querySelectorAll('a[href="login.html"]').forEach(link => {
+                if (link.textContent.toLowerCase().includes('sign out')) {
+                    link.addEventListener('click', handleSignOut);
+                }
+            });
+
+            /* ── Robust Profile & Booking Resolution ── */
+            const urlParams = new URLSearchParams(location.search);
+            const bookedId = urlParams.get('booked');
+
+            // Check if a specific booking was just confirmed
+            let justBooked = null;
+            if (bookedId && BookingStore) {
+                justBooked = BookingStore.getById(bookedId);
+            }
+            if (!justBooked) {
+                try {
+                    const lastBookingRaw = localStorage.getItem('driveease_last_booking');
+                    if (lastBookingRaw) {
+                        const parsed = JSON.parse(lastBookingRaw);
+                        if (parsed && typeof parsed === 'object' && (bookedId ? String(parsed.id) === String(bookedId) : true)) {
+                            justBooked = parsed;
+                        }
+                    }
+                } catch(e) {}
+            }
+
+            // Auto-capture if redirected via direct GET form submission (e.g. ?vehicle=... or ?email=...)
+            if (!bookedId && urlParams.get('vehicle')) {
+                try {
+                    const vId = urlParams.get('vehicle');
+                    const vObj = DE.VehicleStore ? DE.VehicleStore.getById(vId) : null;
+                    if (vObj) {
+                        const days = Math.max(1, Number(urlParams.get('days')) || 1);
+                        const cEmail = (urlParams.get('email') || 'rdrbundela@gmail.com').toLowerCase().trim();
+                        const cName = urlParams.get('name') || 'Rudra Bundela';
+                        const cPhone = urlParams.get('phone') || '9876542345';
+                        const cPickup = urlParams.get('pickup') || 'Civil Lines, Mathura, Uttar Pradesh';
+                        const total = vObj.total ? vObj.total(days, false) : (vObj.rate * days);
+                        const newBooking = {
+                            id: Date.now(),
+                            vehicle: vObj.name,
+                            vehicleName: vObj.name,
+                            vehicleId: vObj.id,
+                            vehicleType: vObj.type || '',
+                            vehicleRate: vObj.rate || 0,
+                            customer: cName,
+                            email: cEmail,
+                            phone: cPhone,
+                            pickup: cPickup,
+                            img: vObj.img,
+                            date: urlParams.get('date') || new Date().toISOString().slice(0, 10),
+                            hours: days,
+                            days: days,
+                            driveMode: 'self',
+                            total: total,
+                            status: 'pending'
+                        };
+                        if (BookingStore && BookingStore.addAsync) {
+                            BookingStore.addAsync(newBooking);
+                        }
+                        try {
+                            localStorage.setItem('driveease_last_booking', JSON.stringify(newBooking));
+                            localStorage.setItem('driveease_current_user', cEmail);
+                        } catch(e) {}
+                        justBooked = newBooking;
+                    }
+                } catch(e) {}
+            }
+
+            const urlEmail = urlParams.get('email');
+            const currentUserEmail = localStorage.getItem('driveease_current_user');
+            let email = String(
+                urlEmail ||
+                (bookedId && justBooked ? justBooked.email : null) ||
+                currentUserEmail ||
+                (justBooked ? justBooked.email : null) ||
+                'rdrbundela@gmail.com'
+            ).toLowerCase().trim();
+            
+            // 1. Try resolving profile from email
+            let profile = email && UserStore ? UserStore.getByEmail(email) : null;
+
+            // 2. Fall back to getCurrentUser() if email key was not set
+            if (!profile && UserStore) {
+                profile = UserStore.getCurrentUser();
+                if (profile && profile.email) email = profile.email.toLowerCase().trim();
+            }
+
+            // 3. If we have justBooked, ensure profile is created from booking customer data
+            if (!profile && justBooked && UserStore) {
+                const fullName = (justBooked.customer || 'Customer').trim();
+                const parts = fullName.split(' ');
+                profile = UserStore.saveUser({
+                    firstName: parts[0] || 'Customer',
+                    lastName: parts.slice(1).join(' ') || '',
+                    email: justBooked.email || email || 'rdrbundela@gmail.com',
+                    phone: justBooked.phone || '9876542345',
+                    address: justBooked.pickup || 'Civil Lines, Mathura, Uttar Pradesh',
+                    password: '12345678p'
+                }, true);
+            }
+
+            // 4. Default fallback to primary customer 'rdrbundela@gmail.com' only if email is still empty
+            if (!email) {
+                email = 'rdrbundela@gmail.com';
+            }
+            if (!profile && UserStore) {
+                profile = UserStore.getByEmail(email);
+                if (!profile) {
+                    profile = UserStore.saveUser({
+                        firstName: 'Rudra',
+                        lastName: 'Bundela',
+                        email: email,
+                        phone: '9876542345',
+                        address: 'Civil Lines, Mathura, Uttar Pradesh',
+                        password: '12345678p'
+                    }, true);
+                }
+            }
+
+            // Ensure active session is set
+            if (email && UserStore) {
+                UserStore.setCurrentUser(email);
+                try { localStorage.setItem('driveease_current_user', email); } catch(e) {}
+            }
+
+            // Final safety net so the page NEVER displays empty placeholders or throws
+            if (!profile) {
+                profile = {
+                    firstName: 'Rudra',
+                    lastName: 'Bundela',
+                    email: email || 'rdrbundela@gmail.com',
+                    phone: '9876542345',
+                    address: 'Civil Lines, Mathura, Uttar Pradesh',
+                    createdAt: Date.now() - 45 * 86400000
+                };
+            }
+
+            const firstName = profile.firstName || '';
+            const lastName  = profile.lastName  || '';
+            const phone     = profile.phone     || '';
+            const address   = profile.address   || '';
+            const createdAt = profile.createdAt || Date.now();
+
+            const fullName = [firstName, lastName].filter(Boolean).join(' ') || email.split('@')[0];
+            const initial  = fullName.charAt(0).toUpperCase();
+
+            document.getElementById('avatarInitial').textContent = initial;
+            document.getElementById('heroName').textContent      = 'Hello, ' + fullName + '!';
+            document.getElementById('heroEmail').textContent     = email;
+
+            document.getElementById('profileName').textContent    = fullName    || '—';
+            document.getElementById('profileEmail').textContent   = email       || '—';
+            document.getElementById('profilePhone').textContent   = phone       || '—';
+            document.getElementById('profileAddress').textContent = address     || '—';
+
+            const createdDate = new Date(createdAt);
+            document.getElementById('memberSince').textContent = isNaN(createdDate.getTime())
+                ? new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
+                : createdDate.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+
+            // Show notification banner for booking submission
+            const isRequested = urlParams.get('requested') === '1';
+            const welcomeBanner = document.getElementById('welcomeBanner');
+            if (welcomeBanner) {
+                if (isRequested || urlParams.get('booked')) {
+                    welcomeBanner.classList.add('show');
+                    welcomeBanner.innerHTML = `
+                        <span class="icon">⏳</span>
+                        <span><strong>Booking Request #${bookedId || ''} Submitted!</strong> Awaiting admin confirmation.</span>
+                    `;
+                } else {
+                    welcomeBanner.style.display = 'none';
+                }
+            }
+
+            /* ── Modal Controllers ── */
+            let currentOpenBookingId = null;
+
+            function closeDetailModal() {
+                document.getElementById('bookingModal').classList.remove('open');
+                document.body.style.overflow = '';
+                currentOpenBookingId = null;
+            }
+
+            document.getElementById('modalClose')?.addEventListener('click', closeDetailModal);
+            document.getElementById('modalCloseBtn')?.addEventListener('click', closeDetailModal);
+            document.getElementById('bookingModal')?.addEventListener('click', e => {
+                if (e.target === document.getElementById('bookingModal')) closeDetailModal();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') closeDetailModal();
+            });
+
+            document.getElementById('modalCancelBtn')?.addEventListener('click', () => {
+                if (!currentOpenBookingId) return;
+                if (confirm('Are you sure you want to cancel this booking?')) {
+                    BookingStore.cancel(currentOpenBookingId);
+                    closeDetailModal();
+                    renderDashboard();
+                }
+            });
+
+            /* ── Dashboard Rendering ── */
+            function badgeClass(status) {
+                if (status === 'completed') return 'badge-green';
+                if (status === 'active')    return 'badge-blue';
+                if (status === 'confirmed') return 'badge-green';
+                if (status === 'pending')   return 'badge-amber';
+                if (status === 'cancelled') return 'badge-orange';
+                if (status === 'rejected')  return 'badge-red';
+                return 'badge-blue';
+            }
+
+            function badgeLabel(status) {
+                if (status === 'completed') return 'Completed';
+                if (status === 'active')    return 'Active';
+                if (status === 'confirmed') return 'Confirmed';
+                if (status === 'pending')   return 'Pending Approval';
+                if (status === 'cancelled') return 'Cancelled';
+                if (status === 'rejected')  return 'Rejected';
+                return status ? status.charAt(0).toUpperCase() + status.slice(1) : 'Pending';
+            }
+
+            function renderDashboard() {
+                try {
+                const userEmail = (email || '').toLowerCase().trim();
+                let bookings = userEmail && BookingStore ? BookingStore.getForUser(userEmail) : [];
+
+                if (bookedId && BookingStore) {
+                    const item = BookingStore.getById(bookedId) || justBooked;
+                    if (item) {
+                        const exists = bookings.some(b => String(b.id) === String(item.id));
+                        if (!exists) {
+                            bookings.unshift(item);
+                        }
+                    }
+                }
+
+                // If user bookings is empty, check justBooked or local store fallback
+                if (bookings.length === 0 && justBooked) {
+                    bookings.push(justBooked);
+                }
+                if (bookings.length === 0 && BookingStore) {
+                    const allBookings = BookingStore.getAll() || [];
+                    if (allBookings.length > 0) {
+                        bookings = allBookings;
+                    }
+                }
+
+                // Stats calculation
+                const totalSpent = bookings
+                    .filter(b => b && b.status !== 'cancelled' && b.status !== 'rejected')
+                    .reduce((s, b) => s + Number(b.total || 0), 0);
+                const activeCount = bookings.filter(b => b && (b.status === 'active' || b.status === 'confirmed')).length;
+
+                const elTotal = document.getElementById('statTotal');
+                const elActive = document.getElementById('statActive');
+                const elSpent = document.getElementById('statSpent');
+                if (elTotal) elTotal.textContent  = bookings.length;
+                if (elActive) elActive.textContent = activeCount;
+                if (elSpent) elSpent.textContent  = formatMoney(totalSpent);
+
+                // Render booking list
+                const list = document.getElementById('bookingList');
+                if (!list) return;
+
+                if (bookings.length === 0) {
+                    list.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">&#128663;</div>
+                            <strong>No bookings yet</strong>
+                            <p>You haven't made any bookings. <a href="booking.html">Book a vehicle</a> to get started!</p>
+                        </div>`;
+                    return;
+                }
+
+                list.innerHTML = bookings.map((b) => {
+                    const modeLabel = b.driverName ? `With driver (${b.driverName})` : 'Self-drive';
+                    const days = b.hours || b.days || 1;
+                    const status = b.status || 'pending';
+                    const isNewlyBooked = (bookedId && String(b.id) === String(bookedId));
+
+                    return `
+                    <div class="booking-item${isNewlyBooked ? ' newly-booked' : ''}" data-booking-id="${b.id}" role="button" tabindex="0"
+                         aria-label="View details for ${b.vehicleName || b.vehicle}">
+                        <div class="booking-icon">&#128663;</div>
+                        <div class="booking-info" style="flex:1;">
+                            <strong>${b.vehicleName || b.vehicle || 'Vehicle'}</strong>
+                            <span>${formatDate(b.date)}&nbsp;&middot;&nbsp;${days} day${days > 1 ? 's' : ''}&nbsp;&middot;&nbsp;${modeLabel}</span>
+
+                            ${status === 'pending' ? `
+                            <div class="pending-notice" style="margin-top:6px;font-size:0.82rem;color:#d97706;display:flex;align-items:center;gap:6px;">
+                                <span>⏳</span>
+                                <span><em>Awaiting admin confirmation.</em></span>
+                            </div>` : ''}
+
+                            ${status === 'confirmed' ? `
+                            <div style="margin-top:5px;font-size:0.78rem;color:#15803d;">
+                                ✓ Booking confirmed by admin.
+                            </div>` : ''}
+
+                            ${status === 'active' ? `
+                            <div style="margin-top:5px;font-size:0.78rem;color:#1d4ed8;">
+                                ● Active rental in progress.
+                            </div>` : ''}
+
+                            ${status === 'completed' ? `
+                            <div style="margin-top:5px;font-size:0.78rem;color:#15803d;">
+                                ✓ Rental completed & returned.
+                            </div>` : ''}
+
+                            <span class="view-details" style="display:inline-block;margin-top:5px;">Tap to view details &#8594;</span>
+                        </div>
+                        <div style="text-align:right;">
+                            <div class="booking-amount">${formatMoney(b.total || 0)}</div>
+                            <span class="badge ${badgeClass(status)}">${badgeLabel(status)}</span>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                // Bind click events on items
+                list.querySelectorAll('.booking-item').forEach(item => {
+                    const bid = item.dataset.bookingId;
+                    const b = bookings.find(x => String(x.id) === String(bid)) || BookingStore.getById(bid);
+                    if (!b) return;
+
+                    // Open detail modal on item click
+                    function openDetailModal() {
+                        currentOpenBookingId = b.id;
+                        const status = b.status || 'pending';
+                        const days = b.hours || b.days || 1;
+
+                        document.getElementById('modalTitle').textContent    = b.vehicleName || 'Booking Details';
+                        document.getElementById('modalSubtitle').textContent = 'Booking ID: #' + (b.id);
+                        document.getElementById('modalVehicle').textContent  = b.vehicleName || '—';
+                        document.getElementById('modalDate').textContent     = formatDate(b.date);
+                        document.getElementById('modalDuration').textContent = days + ' day' + (days > 1 ? 's' : '');
+                        document.getElementById('modalMode').textContent     = b.driverName ? 'With driver' : 'Self-drive';
+                        document.getElementById('modalDriver').textContent   = b.driverName ? `${b.driverName} (+${formatMoney(b.driverRate || DRIVER_RATE)}/day)` : 'N/A';
+                        if (document.getElementById('modalPickup')) {
+                            document.getElementById('modalPickup').textContent = b.pickup || 'DriveEase Hub';
+                        }
+                        if (document.getElementById('modalCustomer')) {
+                            document.getElementById('modalCustomer').textContent = `${b.customer || fullName}${b.phone ? ' • ' + b.phone : ''}`;
+                        }
+                        document.getElementById('modalTotal').textContent    = formatMoney(b.total || 0);
+
+                        const statusEl = document.getElementById('modalStatus');
+                        statusEl.innerHTML = `<span class="badge ${badgeClass(status)}">${badgeLabel(status)}</span>`;
+
+                        const img = document.getElementById('modalImg');
+                        if (b.img) {
+                            img.src = b.img;
+                            img.alt = b.vehicleName || 'Vehicle';
+                            img.style.display = 'block';
+                        } else {
+                            img.style.display = 'none';
+                        }
+
+                        // Show/Hide Cancel button based on status
+                        const cancelBtn = document.getElementById('modalCancelBtn');
+                        if (cancelBtn) {
+                            const canCancel = ['pending', 'confirmed'].includes(status);
+                            cancelBtn.style.display = canCancel ? 'inline-block' : 'none';
+                        }
+
+                        document.getElementById('bookingModal').classList.add('open');
+                        document.body.style.overflow = 'hidden';
+                    }
+
+                    item.addEventListener('click', openDetailModal);
+                    item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openDetailModal(); });
+                });
+                } catch(renderErr) {
+                    console.error('Error rendering dashboard:', renderErr);
+                    const list = document.getElementById('bookingList');
+                    if (list && !list.innerHTML.trim()) {
+                        list.innerHTML = `
+                            <div class="empty-state">
+                                <div class="empty-icon">⚠️</div>
+                                <strong>Unable to load bookings</strong>
+                                <p>Please refresh the page or try again in a moment.</p>
+                            </div>`;
+                    }
+                }
+            }
+
+            // Initial dashboard render
+            renderDashboard();
+
+            // React to live store updates
+            window.addEventListener('driveease:booking-added', renderDashboard);
+            window.addEventListener('driveease:booking-updated', renderDashboard);
+            window.addEventListener('driveease:booking-deleted', renderDashboard);
+            window.addEventListener('storage', e => {
+                if (e.key === 'driveease_bookings') renderDashboard();
+            });
+            } catch(e) {
+                console.error('Profile initialization error:', e);
+            }
+        })();
+    </script>
+
+</body>
+
+</html>

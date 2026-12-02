@@ -1,0 +1,168 @@
+{
+  "vehicles": [
+    {
+      "id": "activa",
+      "name": "Honda Activa 6G",
+      "type": "two-wheeler",
+      "color": "Black",
+      "transmission": "Automatic",
+      "seats": 2,
+      "fuel": "Petrol",
+      "category": "City",
+      "rate": 600,
+      "status": "available",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuS997YYKZJjvKm23V8PY88cJ63rkOzSKNgSsaLoSLB72A_Ks1UI9-tklSmhB0UNjUga31rjdc13hT48163VQrmrAsDnhAZHPItP1_VkSLoQ&s=10",
+      "supportsDriver": true
+    },
+    {
+      "id": "classic350",
+      "name": "Royal Enfield Classic 350",
+      "type": "two-wheeler",
+      "color": "Red",
+      "transmission": "Manual",
+      "seats": 2,
+      "fuel": "Petrol",
+      "category": "Touring",
+      "rate": 1200,
+      "status": "available",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLbVGsrKzpqnuxwSr47pNDWcIlHHfmD_IuTppd1cS1TA&s=10",
+      "supportsDriver": true
+    },
+    {
+      "id": "pulsar",
+      "name": "Bajaj Pulsar 150",
+      "type": "two-wheeler",
+      "color": "Black",
+      "transmission": "Manual",
+      "seats": 2,
+      "fuel": "Petrol",
+      "category": "City",
+      "rate": 900,
+      "status": "maintenance",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkx2eQw-52FQ-mP3P69xZqRB1dnzQ-Q9r5nMLjIT14kw&s=10",
+      "supportsDriver": true
+    },
+    {
+      "id": "creta",
+      "name": "Hyundai Creta",
+      "type": "four-wheeler",
+      "color": "White",
+      "transmission": "Automatic",
+      "seats": 5,
+      "fuel": "Petrol",
+      "category": "SUV",
+      "rate": 3000,
+      "status": "available",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBr1WaxU2tk9maYKuS9sV7C4PqP6IXW8NanLWbly4TLGK-bLK2nX8Zxv8ffhkNd6Qu-G0_lIZBGm0a8ByjI3kXZc487kGEQw3elFIdz7k_&s=10",
+      "supportsDriver": true
+    },
+    {
+      "id": "nexon",
+      "name": "Tata Nexon",
+      "type": "four-wheeler",
+      "color": "Blue",
+      "transmission": "Manual",
+      "seats": 5,
+      "fuel": "Petrol",
+      "category": "SUV",
+      "rate": 2500,
+      "status": "available",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXkyudQ-2uzS-_ljyeSu3aX2_tORaPBF7DflkxDke9Og&s=10",
+      "supportsDriver": true
+    },
+    {
+      "id": "swift",
+      "name": "Maruti Swift",
+      "type": "four-wheeler",
+      "color": "White",
+      "transmission": "Manual",
+      "seats": 5,
+      "fuel": "Petrol",
+      "category": "Hatchback",
+      "rate": 2000,
+      "status": "available",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ8pqmiGzJJjn2lzIwRV8ipG0G0XZWS8SdKEQV7uA5tA&s=10",
+      "supportsDriver": true
+    }
+  ],
+  "drivers": [
+    { "id": "d1", "name": "Rajesh Kumar", "experience": 8, "rating": 4.9, "available": true, "languages": "Hindi, English" },
+    { "id": "d2", "name": "Amit Sharma", "experience": 5, "rating": 4.7, "available": true, "languages": "Hindi, English, Punjabi" },
+    { "id": "d3", "name": "Suresh Verma", "experience": 12, "rating": 4.8, "available": false, "languages": "Hindi, English" },
+    { "id": "d4", "name": "Pradeep Singh", "experience": 3, "rating": 4.6, "available": true, "languages": "Hindi, English" }
+  ],
+  "bookings": [],
+  "messages": [],
+  "reviews": [
+    {
+      "id": 1,
+      "author": "Aarav Mehta",
+      "vehicleId": "creta",
+      "vehicleName": "Hyundai Creta",
+      "category": "four-wheeler",
+      "rating": 5,
+      "comment": "Spotless automatic SUV for our Mathura-Agra weekend trip. Pickup was right on schedule!",
+      "date": "2026-11-18"
+    },
+    {
+      "id": 2,
+      "author": "Priya Nair",
+      "vehicleId": "classic350",
+      "vehicleName": "Royal Enfield Classic 350",
+      "category": "two-wheeler",
+      "rating": 5,
+      "comment": "Smooth thump, well-maintained brakes and helmet included. Best touring bike rental in town.",
+      "date": "2026-11-22"
+    },
+    {
+      "id": 3,
+      "author": "Rohan Kapoor",
+      "vehicleId": "swift",
+      "vehicleName": "Maruti Swift",
+      "category": "four-wheeler",
+      "rating": 4,
+      "comment": "Booked with Rajesh as our driver. Very polite, punctual, and fuel-efficient city drive.",
+      "date": "2026-11-26"
+    },
+    {
+      "id": 4,
+      "author": "Neha Verma",
+      "vehicleId": "activa",
+      "vehicleName": "Honda Activa 6G",
+      "category": "two-wheeler",
+      "rating": 5,
+      "comment": "Super easy to zip around local markets. Quick online booking request and instant support.",
+      "date": "2026-11-29"
+    }
+  ],
+  "faqs": [
+    {
+      "id": 1,
+      "question": "What documents are required to rent a vehicle?",
+      "answer": "Please carry a valid Indian Driving License and a government-issued photo ID (Aadhaar, PAN, or Passport) at the time of pickup."
+    },
+    {
+      "id": 2,
+      "question": "Can I add a professional driver to any vehicle?",
+      "answer": "Yes! Verified professional drivers can be added for +₹800/day directly on the Booking page."
+    },
+    {
+      "id": 3,
+      "question": "How do I track or cancel my booking request?",
+      "answer": "Visit the Profile page (My Bookings) to check real-time approval status (Pending, Confirmed, Active) or cancel a pending/confirmed booking."
+    },
+    {
+      "id": 4,
+      "question": "Is fuel included in the daily rental rate?",
+      "answer": "Base rental rates cover vehicle usage and standard safety gear (helmets for two-wheelers). Fuel is refilled by the customer based on usage."
+    }
+  ],
+  "promotions": [
+    {
+      "id": "promo-1",
+      "badge": "LIVE FLEET UPDATE",
+      "text": "Weekend Special: Book any SUV or Hatchback with a professional driver for just +₹800/day.",
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking | DriveEase</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('driveease_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+            } catch(e) {}
+        })();
+    </script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">D</span> DriveEase
+            </a>
+
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="vehicles.html">Vehicles</a>
+                <a class="active" href="booking.html">Booking</a>
+                <a href="profile.html">Profile</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+
+            <a class="btn btn-primary btn-small" id="navAuthBtn" href="login.html">
+                Login
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-banner">
+            <div class="container">
+
+                <p class="eyebrow">RENTAL & BOOKING</p>
+
+                <h1>Book your vehicle</h1>
+
+                <p>
+                    Choose a vehicle and enter rental information through the booking interface.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="section">
+
+            <div class="container booking-layout">
+
+                <form class="form-card" id="bookingForm" action="javascript:void(0);" onsubmit="return false;">
+
+                    <h2>Booking request</h2>
+
+                    <p class="muted">
+                        Fill in your details below to request a booking.
+                    </p>
+
+                    <label>
+                        Customer name
+                        <input type="text" name="name" data-validate="name" autocomplete="name" placeholder="Enter your name">
+                    </label>
+
+                    <div class="form-row">
+
+                        <label>
+                            Email address
+                            <input type="email" name="email" data-validate="email" autocomplete="email" placeholder="name@example.com">
+                        </label>
+
+                        <label>
+                            Phone number
+                            <input type="tel" name="phone" data-validate="phone" placeholder="10-digit mobile number">
+                        </label>
+
+                    </div>
+
+                    <label>
+                        Select vehicle
+                        <select id="vehicleSelect" name="vehicle" data-validate="select">
+                            <option value="">Select a vehicle</option>
+                        </select>
+                    </label>
+
+                    <div class="form-row">
+
+                        <label>
+                            Rental date
+                            <input type="date" name="date" data-validate="date">
+                        </label>
+
+                        <label>
+                            Days
+                            <input type="number" id="days" name="days" min="1" max="30" value="2" data-validate="days" placeholder="e.g. 2">
+                        </label>
+
+                    </div>
+
+                    <!-- ===== DRIVER SECTION ===== -->
+                    <p class="section-label">How would you like to travel?</p>
+
+                    <div class="drive-mode">
+
+                        <label class="choice">
+                            <input type="radio" name="drive-mode" value="self" checked>
+                            <span class="choice-body">
+                                <span class="choice-title">Self-drive</span>
+                                <span class="choice-sub">You drive the vehicle yourself</span>
+                            </span>
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="drive-mode" value="driver">
+                            <span class="choice-body">
+                                <span class="choice-title">With a driver</span>
+                                <span class="choice-sub">Professional driver • +₹800/day</span>
+                            </span>
+                        </label>
+
+                    </div>
+
+                    <p class="driver-note" id="driverNote" hidden>
+                        Select a vehicle to hire a verified driver.
+                    </p>
+
+                    <div class="driver-panel" id="driverPanel" hidden>
+
+                        <div class="driver-panel-head">
+                            <h3>Choose your driver</h3>
+                            <span>All drivers are verified &amp; experienced</span>
+                        </div>
+
+                        <div class="driver-pick" id="driverPick"></div>
+
+                        <small class="field-msg" id="driverMsg" aria-live="polite"></small>
+
+                    </div>
+                    <!-- ===== END DRIVER SECTION ===== -->
+
+                    <label>
+                        Pickup information
+                        <textarea name="pickup" data-validate="message" placeholder="Enter pickup details">Civil Lines, Mathura, Uttar Pradesh</textarea>
+                    </label>
+
+                    <button class="btn btn-primary full" type="submit" id="bookingSubmitBtn">
+                        Submit Booking Request &rarr;
+                    </button>
+
+                </form>
+
+                <aside class="summary-card">
+
+                    <span class="status available" id="sumStatus" hidden>
+                        Available
+                    </span>
+
+                    <div class="summary-photo photo-creta" id="sumPhoto" hidden>
+                        <img id="sumImg" src="" alt="">
+                    </div>
+
+                    <h2 id="sumName">Choose a vehicle</h2>
+
+                    <p id="sumMeta">
+                        Select a vehicle to see its details here.
+                    </p>
+
+                    <div class="summary-line">
+                        <span>Rental rate</span>
+                        <strong id="sumRate">—</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Driver</span>
+                        <strong id="sumDriver">Self-drive</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Duration</span>
+                        <strong id="sumDur">— days</strong>
+                    </div>
+
+                    <div class="summary-line total">
+                        <span>Estimated total</span>
+                        <strong id="sumTotal">₹—</strong>
+                    </div>
+
+                    <p class="notice">
+                        Availability shown here is updated in real time based on current bookings.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="container footer-bottom">
+            © 2026 DriveEase • Booking Interface
+        </div>
+
+    </footer>
+
+    <script src="data.js?v=20261202v1"></script>
+    <script src="validate.js?v=20261202v1"></script>
+    <script src="booking.js?v=20261202v1"></script>
+</body>
+
+</html>

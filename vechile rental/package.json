@@ -1,0 +1,11 @@
+{
+  "name": "driveease-rental-platform",
+  "version": "1.0.0",
+  "description": "DriveEase Vehicle Rental Platform with OOPS JS, jQuery & AJAX, REST APIs (XHR/Fetch/Axios + JSON Server), and React.js components",
+  "scripts": {
+    "api": "json-server --watch db.json --port 3001"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}
